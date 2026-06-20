@@ -40,8 +40,8 @@ export function selectionMapToAst(selections: AttributeSelectionMap): FilterAstN
   return root;
 }
 
-function comparisonToCompactExpression(ast: FilterAstNode & { type: 'comparison' }): string {
-  return `${ast.attribute}${ast.operator}${JSON.stringify(ast.value)}`;
+function comparisonToExpression(ast: FilterAstNode & { type: 'comparison' }): string {
+  return `${ast.attribute} ${ast.operator} ${JSON.stringify(ast.value)}`;
 }
 
 /**
@@ -54,7 +54,7 @@ function emitLogicalCompact(ast: FilterAstNode & { type: 'logical' }): string {
 
 function emitLogicalChildCompact(child: FilterAstNode, parentOp: FilterLogicalOperator): string {
   if (child.type === 'comparison') {
-    return comparisonToCompactExpression(child);
+    return comparisonToExpression(child);
   }
   if (child.operator === parentOp) {
     return emitLogicalCompact(child);
@@ -65,7 +65,7 @@ function emitLogicalChildCompact(child: FilterAstNode, parentOp: FilterLogicalOp
 export function astToExpression(ast: FilterAstNode | null): string {
   if (!ast) return '';
   if (ast.type === 'comparison') {
-    return comparisonToCompactExpression(ast);
+    return comparisonToExpression(ast);
   }
   return emitLogicalCompact(ast);
 }
