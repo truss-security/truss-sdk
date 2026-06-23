@@ -1,3 +1,5 @@
+import type { FilterAstNode } from './product.js';
+
 export type StixObjectType = 'bundle' | 'identity' | 'report' | 'indicator';
 
 export interface StixCommonObject {
@@ -58,6 +60,7 @@ export type ProductStixResponse = StixBundle;
 
 export interface SearchProductsStixRequest {
   filterExpression?: string;
+  filter?: FilterAstNode | null;
   startDate?: string | number;
   endDate?: string | number;
   days?: number;
