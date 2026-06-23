@@ -101,23 +101,25 @@ export class SearchService {
    * @returns Promise resolving to the search results as a STIX bundle
    */
   async productsStix(params: SearchProductsStixRequest): Promise<SearchProductsStixResponse> {
-    const response = await this.http.post<ProductStixResponse>('/product/search/stix', params);
+    const response = await this.http.post<ProductStixResponse>('/product/search/stix', this.normalizeProductSearch(params));
     return {
       bundle: response.data,
       pagination: parseStixPaginationHeaders(response.headers),
     };
   }
 
-  private normalizeProductSearch(params: SearchProductsRequest): Omit<SearchProductsRequest, 'filter'> {
+  private normalizeProductSearch<T extends SearchProductsRequest | SearchProductsStixRequest>(
+    params: T
+  ): Omit<T, 'filter'> {
     const { filter, filterExpression, ...rest } = params;
     const resolvedFilterExpression = toProductSearchFilterExpression(filter ?? null, filterExpression);
     if (!resolvedFilterExpression) {
-      return rest;
+      return rest as Omit<T, 'filter'>;
     }
 
     return {
       ...rest,
       filterExpression: resolvedFilterExpression,
-    };
+    } as Omit<T, 'filter'>;
   }
 }

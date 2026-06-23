@@ -134,7 +134,7 @@ The SDK exposes STIX endpoints for security tooling interoperability.
 const bundle = await truss.search.productStix(123);
 
 const stixResults = await truss.search.productsStix({
-  filterExpression: "category = 'Malware'",
+  filter: filter.eq('category', 'Malware'),
   days: 14,
   limit: 50,
 });
