@@ -28,6 +28,11 @@ export interface SearchProductsRequest {
   limit?: number;
   order_by?: 'pub_date' | 'downloads' | 'rating' | 'timestamp';
   order_direction?: 'asc' | 'desc';
+  /**
+   * Include `takeaways`, `mitigations`, and `remediations` on each product (about 4 KB more per
+   * product with advice). Defaults to false. STIX search does not accept this option.
+   */
+  includeAdvice?: boolean;
 }
 
 /** GET /product/{id} — response body from the API */
