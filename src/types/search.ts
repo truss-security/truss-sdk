@@ -9,6 +9,11 @@ import type { Product, FilterAstNode } from './product.js';
 export interface SearchProductResponse extends Product {
   /** Similarity score from vector search (0-1) */
   similarity_score?: number;
+  /**
+   * Set by smart search when the best match came from the product's advice (a takeaway,
+   * mitigation, or remediation) and not from its content or title.
+   */
+  matched_advice_kind?: 'takeaway' | 'mitigation' | 'remediation';
   /** Product description (may be included in search results) */
   description?: string;
 }
